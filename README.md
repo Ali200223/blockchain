@@ -4,15 +4,17 @@
 
 **Trading simulation, blockchain receipts and graph-based forecasting**
 
-What happens when two withdrawals of 80 USDT arrive at the same time and the wallet holds 100? In our concurrency test, one succeeded and the balance ended at **20 USDT**. In CryptoWeb you can follow that operation from the React client through two Node.js services to a pair of MySQL accounting entries and a verifiable settlement receipt.
+What happens when two withdrawals of 80 USDT arrive at the same time and the wallet holds 100? In our concurrency test, one succeeded and the balance ended at **20 USDT**. Follow a withdrawal through two Node.js services to its MySQL accounting entries, then see how a later settlement produces a verifiable receipt.
 
-[Run locally](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Gallery](docs/screenshots/README.md) · [ML research](docs/RESEARCH.md) · [Tests](docs/TESTS.md)
+[Engineering walkthrough](docs/ENGINEERING.md) · [Run locally](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Gallery](docs/screenshots/README.md) · [ML research](docs/RESEARCH.md) · [Tests](docs/TESTS.md)
 
 | Simulated portfolio | Graph-based forecast |
 | --- | --- |
 | ![Portfolio holdings in the synthetic demo](docs/screenshots/portfolio.png) | ![Forecast points from five private research models](docs/screenshots/forecast.png) |
 
 University research project with fictional balances and identities. The screenshots use a populated demo. A fresh installation starts empty with the 24-hour reference model. Use only synthetic data. See [release scope and security limitations](docs/RELEASE.md) before running the project.
+
+**Built by Muhammad Ali, Pranav Varaganti and Zaid Muhammad.** [My role and team credits](#original-student-team) · [Application walkthrough](docs/WALKTHROUGH.md)
 
 ## First run after cloning
 
