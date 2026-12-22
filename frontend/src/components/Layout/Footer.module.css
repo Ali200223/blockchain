@@ -1,0 +1,144 @@
+.footer{
+  padding: 14px;
+  color: rgba(255,255,255,.92);
+}
+
+.inner{
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+
+  border-radius: 16px;
+  background: rgba(17,24,39,.55);
+  border: 1px solid rgba(255,255,255,.07);
+  box-shadow: 0 10px 24px rgba(0,0,0,.22);
+  backdrop-filter: blur(10px);
+  padding: 28px;
+}
+
+.top{
+  display:grid;
+  grid-template-columns: 1.1fr 1.4fr;
+  gap: 16px;
+  align-items: start;
+}
+
+/* Brand */
+.brandBlock{
+  display:flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.brandLine{
+  display:flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.dot{
+  width: 14px;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(34,197,94,.92), rgba(96,165,250,.85));
+  box-shadow: 0 0 0 3px rgba(255,255,255,.06);
+  margin-top: 4px;
+}
+
+.brand{
+  font-weight: 1300;
+  letter-spacing: .4px;
+  font-size: 14px;
+}
+
+.tagline{
+  margin-top: 4px;
+  font-size: 12px;
+  opacity: .72;
+  line-height: 1.5;
+  max-width: 58ch;
+}
+
+.note{
+  font-size: 11px;
+  opacity: .60;
+  line-height: 1.5;
+}
+
+/* Columns */
+.cols{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.col{
+  display:flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.colTitle{
+  font-size: 11px;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  opacity: .92;
+  font-weight: bold;
+  color:darkgray;
+}
+
+.link{
+  color: rgba(255,255,255,.90);
+  text-decoration: none;
+  font-size: 12px;
+  opacity: .75;
+  width: fit-content;
+}
+
+.link:hover{
+  opacity: .95;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.388);
+}
+
+.divider{
+  margin: 14px 0 12px;
+  height: 1px;
+  background: rgba(255,255,255,.06);
+}
+
+/* Bottom */
+.bottom{
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bottomLeft{
+  font-size: 12px;
+  opacity: .70;
+}
+
+.bottomRight{
+  display:flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.pill{
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.12);
+  font-size: 11px;
+  font-weight: 950;
+  opacity: .90;
+}
+
+@media (max-width: 980px){
+  .top{ grid-template-columns: 1fr; }
+  .cols{ grid-template-columns: 1fr 1fr; }
+}

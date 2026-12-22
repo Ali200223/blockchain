@@ -1,0 +1,31 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/backend/server/ml_service/.venv/bin/python",
+  "python.terminal.activateEnvironment": true,
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/backend/server/ml_service"
+  ],
+  "python.analysis.exclude": [
+    "**/node_modules",
+    "**/.conda311",
+    "**/.venv",
+    "**/dist",
+    "**/uploads"
+  ],
+  "eslint.workingDirectories": [
+    {
+      "directory": "./frontend",
+      "changeProcessCWD": true
+    }
+  ],
+  "files.watcherExclude": {
+    "**/.conda311/**": true,
+    "**/.venv/**": true,
+    "**/node_modules/**": true
+  },
+  "search.exclude": {
+    "**/.conda311": true,
+    "**/.venv": true,
+    "**/uploads": true
+  },
+  "python.terminal.useEnvFile": true
+}

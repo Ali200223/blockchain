@@ -1,0 +1,14 @@
+{
+  "005_kyc_doc_number_encrypt.sql": "016_kyc_doc_number_encrypt.sql",
+  "006_wallet.sql": "005_wallet.sql",
+  "007_wallet_idempotency.sql": "006_wallet_idempotency.sql",
+  "008_admin_kyc_view.sql": "007_admin_kyc_view.sql",
+  "009_wallet_tx_schema.sql": "008_wallet_tx_schema.sql",
+  "010_trading.sql": "009_trading.sql",
+  "011_trade_views_and_ledger_pointers.sql": "010_trade_views_and_ledger_pointers.sql",
+  "012_trade_fills_ledger_pointers.sql": "011_trade_fills_ledger_pointers.sql",
+  "013_trade_reversal_hardening.sql": "012_trade_reversal_hardening.sql",
+  "014_sessions_and_risk_scoring.sql": "013_sessions_and_risk_scoring.sql",
+  "015_stagec_ml_anomaly_scores.sql": "014_stagec_ml_anomaly_scores.sql",
+  "016_withdrawal_accounts_ifsc.sql": "015_withdrawal_accounts_ifsc.sql"
+}

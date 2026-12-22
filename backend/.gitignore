@@ -1,0 +1,32 @@
+# Keep these local if the backend is copied independently.
+.env
+.env.*
+!.env.example
+*.log
+node_modules/
+.venv/
+.conda311/
+__pycache__/
+*.py[cod]
+dist/
+build/
+coverage/
+uploads/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.zip
+
+# Preserve historical exclusions for local tools.
+fech_req.py
+logger_vm.py
+scheduler_core.py
+vm_message_client.py
+
+# Historical password literals. Keep local until sanitized and reviewed.
+/demo_week4_trade_ledger.ps1
+/e2e_full_A_C.ps1
+/setup_db.sql
+/test_scripts/e_2_e_test_script.txt
+/test_scripts/login_user.txt

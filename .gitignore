@@ -1,51 +1,210 @@
-# secrets
+# Local configuration and private keys
 .env
-**/.env
+.env.*
+!.env.example
+.envrc
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.secret
+credentials.json
+secrets.json
+secrets/
+.my.cnf
+.mylogin.cnf
 
-# logs
-*.log
-
-# dependencies
-node_modules/
-**/node_modules/
-
-# python venv / caches
-.venv/
-**/.venv/
-__pycache__/
-**/__pycache__/
-*.pyc
-
-# build / coverage
-dist/
-build/
-coverage/
-
-# uploads (common for your project)
+# Private uploads and runtime data
 uploads/
-**/uploads/
+kyc_uploads/
+*.log
+*.log.*
+logs/
+*.pid
+*.sock
+*.session.sql
 
-# OS / editor
+# Installed dependencies, environments and generated output
+node_modules/
+.npm/
+.npm-cache/
+.venv/
+venv/
+.conda/
+.conda311/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage/
+htmlcov/
+build/
+dist/
+dist-ssr/
+.vite/
+.cache/
+*.tsbuildinfo
+*.egg-info/
+ml_dataset_all_coins_*.csv
+
+# Local database exports and backup copies. Keep SQL migrations and model assets.
+backups/
+backup/
+private-backups/
+dumps/
+exports/
+*.dump
+*.bson
+*.archive
+*.archive.gz
+*.sql.gz
+*.sql.zip
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*dump*.sql
+*backup*.sql
+!backend/server/src/db/migrations/*.sql
+*.bak
+*.orig
+*.tmp
+*.temp
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# macOS, editor and generated agent state
 .DS_Store
+._*
 Thumbs.db
-.vscode/
 .idea/
+*.sw?
+*~
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+.github/modernize/.runtime/
+.codex/
+.codex-session*/
+*.session.json
+*.session.jsonl
 
+# Private exports, untrusted serializations and research runs.
+security_features.jsonl
+price_weights.jsonl
+security_iforest.report.json
+*.joblib
+*.pkl
+*.pickle
+panel.jsonl
+*.candles.json
+candidate.json
+performance.csv
+forecasts.csv
+selection.json
+**/ml-4G2-*/
+research/
+*.sql
+!**/backend/server/src/db/migrations/*.sql
+*.sql.xz
+*.sql.bz2
+*.sql.zst
+*.sql.tar
+*.mongodump
+**/data/export.json
+id_rsa
+id_ed25519
+*.p8
+*.env.private
+.env.example.local
+*.har
+*.heapsnapshot
+*.trace
+playwright-report/
+test-results/
 
-fech_req.py
-logger_vm.py
-scheduler_core.py
-vm_message_client.py
+one-time.inputs
+one-time.inputs.*
+!one-time.inputs.example
+*.jsonl
+*.ndjson
+*.parquet
+*.npy
+*.npz
+*.pt
+*.pth
+*.h5
+*.onnx
+*.joblib.*
+*.csv
+*.sql.*
+*.sql
+!backend/server/src/db/migrations/*.sql
+*.bson.*
+*.dump.*
+*.rdb
+*.sqlitedb
+*.backup
+*.bak.*
+**/data/export*.json
+**/raw/*.json
+mysql-export*/
+mongo-export*/
+private-keys/
+credentials/
+*.credentials
+*.kdbx
+*.p7b
+*.p7c
+*.der
+identity-documents/
+kyc-documents/
+kyc_documents/
+**/ml_service/models/*
+!backend/server/ml_service/models/weights.json
+!backend/server/ml_service/models/README.md
+**/ml_service/.env.example.local
 
-*.zipcd E:\blockchain
+# Encrypted upload files and private wrapping keys
+*.kyc1
+*.pending
+blockchain-kyc-keys/
+**/forecast-5B2-*/
+**/release-5C-*/
+release.json
+all-weights.json
+later.json
+evaluation.json
 
-# list tracked zip files
-git ls-files "*.zip"
+# Private training output and developer workspaces
+research/
+private.json
+first.sql
+*.sql.enc
+*.dump.gz
+*.archive.*
+*.env.local
+*.keychain*
+*.credentials.json
+*.local.json
+*.code-workspace
 
-# untrack all tracked zip files (works for nested folders too)
-git ls-files "*.zip" | % { git rm --cached -- "$_" }
-
-git add .gitignore
-git commit -m "Remove zip artifacts and ignore .zip"
-git push
-
+# Local data and storage snapshots
+*.wt
+WiredTiger*
+**/data/*.json
+**/models/forecast-active
+**/models/forecast-*.json
+**/one-time.inputs
+*.private.log
+input.json
+sources.json

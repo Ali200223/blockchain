@@ -1,0 +1,216 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Check Backend dependencies",
+      "type": "process",
+      "command": "npm",
+      "args": [
+        "ls",
+        "--depth=0",
+        "--ignore-scripts"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/backend"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Check API dependencies",
+      "type": "process",
+      "command": "npm",
+      "args": [
+        "ls",
+        "--depth=0",
+        "--ignore-scripts"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/backend/server"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Check Server_3 dependencies",
+      "type": "process",
+      "command": "npm",
+      "args": [
+        "ls",
+        "--depth=0",
+        "--ignore-scripts"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/backend/server/Server_3"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Check React dependencies",
+      "type": "process",
+      "command": "npm",
+      "args": [
+        "ls",
+        "--depth=0",
+        "--ignore-scripts"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Check Python dependencies",
+      "type": "process",
+      "command": "${workspaceFolder}/backend/server/ml_service/.venv/bin/python",
+      "args": [
+        "-B",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Verify Blockchain dependencies",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Check Backend dependencies",
+        "Check API dependencies",
+        "Check Server_3 dependencies",
+        "Check React dependencies",
+        "Check Python dependencies"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Start FastAPI ML",
+      "type": "process",
+      "command": "${workspaceFolder}/backend/server/ml_service/.venv/bin/python",
+      "args": [
+        "-B",
+        "-m",
+        "uvicorn",
+        "main:app",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000",
+        "--no-access-log"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/backend/server/ml_service",
+        "env": {
+          "SECURITY_MODEL_PATH": "",
+          "ALLOW_DEBUG_INJECTION": "false"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "Start controlled backend",
+      "type": "process",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/backend/server"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "Start FULL backend (automatic writes)",
+      "type": "process",
+      "command": "npm",
+      "args": [
+        "run",
+        "full"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/backend/server"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "Start controlled Server_3",
+      "type": "process",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/backend/server/Server_3"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "Start FULL Server_3 (automatic writes)",
+      "type": "process",
+      "command": "npm",
+      "args": [
+        "run",
+        "full"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/backend/server/Server_3"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "Start React",
+      "type": "process",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    }
+  ]
+}
