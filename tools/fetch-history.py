@@ -49,17 +49,24 @@ def collect(symbol, start, hours, manifest):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="New private output directory")
-    folder = parser.parse_args().directory
-    if time.time()*1000 < BOUNDARY + 456*HOUR:
+    parser.add_argument("--preview", action="store_true",
+                        help="Fetch just the last 505 hours per asset for a forecast replay")
+    args = parser.parse_args()
+    folder = args.directory
+    hours, extension = (505, 0) if args.preview else (9000, 456)
+    if time.time()*1000 < BOUNDARY + extension*HOUR:
         raise SystemExit("Required period is incomplete")
     folder.mkdir(mode=0o700)
     log, bars, later = [], [], []
     for symbol in PAIRS:
-        bars.extend(collect(symbol, BOUNDARY-9000*HOUR, 9000, log))
-        later.extend(collect(symbol, BOUNDARY, 456, log))
+        bars.extend(collect(symbol, BOUNDARY-hours*HOUR, hours, log))
+        if extension:
+            later.extend(collect(symbol, BOUNDARY, extension, log))
     for filename, value in [("plan.json", dict(pairs=PAIRS)), ("sources.json", log),
                             ("input.json", dict(ok=True, interval="1h", items=bars)),
                             ("later.json", later)]:
+        if args.preview and filename == "later.json":
+            continue
         with (folder/filename).open("x") as f:
             json.dump(value, f, allow_nan=False)
 

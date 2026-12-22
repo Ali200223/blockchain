@@ -52,6 +52,6 @@ The study used 126,000 hourly observations across 14 trading pairs. In a later 2
 
 [See all horizons and baselines](RESEARCH.md) · [Explore the screenshots](screenshots/README.md) · [Review limitations](RELEASE.md)
 
-The public checkout includes the 24-hour reference model and training code. The five-horizon demo uses separate research fits and historical data. Earlier disposable integration runs covered the financial scenarios above. The public [test guide](TESTS.md) lists the checks you can run from a clone.
+The public checkout includes the five reviewed horizon fits, the original 24-hour reference and the training code. [Try the offline demo](RESEARCH.md#try-the-five-forecasts) or supply market history separately. Earlier disposable integration runs covered the financial scenarios above. The public [test guide](TESTS.md) lists the checks you can run from a clone.
 
 — Muhammad Ali

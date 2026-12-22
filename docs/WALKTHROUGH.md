@@ -16,7 +16,7 @@ There are two ways to inspect the project. A fresh copy starts empty and exercis
 
 ## ML Insights · three different questions
 
-Open `/insights`. First use **View** on a saved run. Select BTC, then ETH. Check the model version, actual input time and run time. The private demo has additional reviewed model files that are excluded from the publication copy.
+Open `/insights`. Use **View** on a saved run if one exists. Select BTC, then ETH. Check the model version, actual input time and run time. All five models ship with the checkout. For a fresh install, [load the optional preview](RESEARCH.md#replay-in-ml-insights) before running a historical prediction.
 
 - **Where are the forecast endpoints?** For a new replay in the demo, select an hourly interval and the last archived close, 30 November 2026 at 23:59:59.999 UTC, or use the prepared cutoff. Select 24 hours, enable graph propagation and run. Inspect the reference close and hover over or tab to the 1, 6, 12, 24 and 48-hour estimates. Each displayed endpoint uses a separate fit. Only the reference price was observed at that cutoff. There are no intermediate predictions or confidence bounds. Change the selected horizon and run again to change the headline model.
 - **Which assets are related?** Inspect the influence network. Select a node and compare direct signed edges with indirect paths. Disable propagation and rerun for the plain model. Co-movement can arise from common market conditions. It does not establish causality.

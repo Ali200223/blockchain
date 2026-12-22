@@ -2,7 +2,9 @@
 
 [Model explanation](../README.md) · [Architecture](ARCHITECTURE.md)
 
-The public repository includes the original 24-hour JSON reference model and the training code. The private demo used separate models for 1, 6, 12, 24 and 48 hours. The 72-hour and 168-hour candidates missed the validation criteria. The fitted research models and historical data are excluded from the current source tree.
+The checkout includes separate hourly Ridge fits for **1, 6, 12, 24 and 48 hours**, each with graph and plain variants. The original 24-hour reference model and training code are also included. The 72-hour and 168-hour candidates missed the validation criteria and remain excluded. Historical candles are acquired separately.
+
+[Run the models](#try-the-five-forecasts) · [See the chart](#replay-in-ml-insights) · [Rebuild the study](#obtain-inputs-separately)
 
 The model learns close(t+h)/close(t) − 1 separately at each horizon. A rolling graph at each historical cutoff replaced reuse of a recent graph. Training and validation labels end before the next partition begins. Daily data and a serialized anomaly model are unnecessary for a clean start.
 
@@ -43,9 +45,51 @@ The comparison below uses the later 456 hours per asset. The initial test and th
 |168|zero|4,032|8.16553 [5.59049, 9.66416]|10.01816 [6.96520, 11.37427]|63.31845 [51.76091, 70.95734]|
 |168|mean|4,032|7.85232 [5.57656, 9.17125]|9.61700 [7.14193, 10.73578]|63.31845 [51.76091, 70.95734]|
 
+## Try the five forecasts
+
+Start in the repository root. Follow the [Python setup](../README.md#try-five-forecasts-without-a-database) once, then activate the same virtual environment in each new terminal.
+
+```sh
+source backend/server/ml_service/.venv/bin/activate
+python -B tools/forecast_demo.py --symbol ETHUSDT
+```
+
+The default sample generates 505 fictional hourly bars per asset using a fixed seed. It exercises the real model code without making a network request. The graph and plain columns show estimated returns over the same period. Graph price equals the reference close multiplied by one plus the graph return. Each estimate starts from that same close. Connecting the points does not predict the path between them.
+
+### Optional historical sample
+
+Where provider terms and network access permit, download the final 505 hours of the original study for each of the 14 pairs. The [downloader](../tools/fetch-history.py) requests the same window from two Binance endpoints, checks agreement and records response hashes. This takes 28 requests. The last bar closes at 23:59:59.999 UTC on 30 November 2026. This is a replay of a previously examined period.
+
+```sh
+umask 077
+export PREVIEW="$(mktemp -d "$HOME/.cw-preview.XXXXXXXX")/panel"
+python -B tools/fetch-history.py --preview "$PREVIEW" &&
+  python -B tools/forecast_demo.py --input "$PREVIEW/input.json" --symbol ETHUSDT
+```
+
+Keep the directory private. The command creates a new directory containing the panel, pair list and source manifest. It leaves databases untouched. If access fails or a response is incomplete, use the offline example. Choose a new output directory for another attempt. The preview is too short to reproduce training.
+
+### Replay in ML Insights
+
+For the optional browser replay, use a **new isolated macOS installation**. In [installation step 3A](INSTALL.md), set `export PROFILE=isolated` before configuration. Leave automatic jobs disabled. After provisioning and checking the databases, keep the setup terminal’s `BOX` and `PROFILE`. Run the optional historical sample there or set `PREVIEW` to the absolute path of the downloaded panel directory.
+
+Before starting the application servers, run this once from the repository root.
+
+```sh
+backend/server/ml_service/.venv/bin/python -B tools/seed_forecast.py "$PREVIEW/input.json"
+```
+
+The [importer](../tools/seed_forecast.py) checks the isolated profile, MongoDB process, data directory, generated connection settings and unique candle index. It accepts only the aligned 505-hour panel and inserts **7,070** rows into an empty `Crypto_data.candles` on loopback port 37017. It never updates or deletes records. Keep other writers stopped. An interrupted insert can leave partial data. Inspect the isolated store and use a new isolated setup for a clean retry.
+
+1. Follow step 4 of the installation guide using the isolated ports. Open the frontend on port 15173 and sign in with a synthetic account.
+2. Open **ML Insights**. Select the hourly interval, the 24-hour horizon and graph propagation. Set the UTC reference to **30 November 2026, 23:59:59.999**. You can also use midnight UTC at the start of 1 December, which selects the same closed candle.
+3. Run a prediction and inspect ETH. Compare the five forecast points with the CLI output for the same panel. Select another horizon to see its feature breakdown. Turn propagation off and rerun to compare the plain fit. The browser saves prediction runs in the isolated environment.
+
+This sample supplies historical candles only. Leave live freshness checks enabled. For the full study, use the separate procedure below.
+
 ## Obtain inputs separately
 
-The original study checked 182 monthly Binance Spot archives against their checksums, covering 14 pairs and 9,000 aligned closed hourly bars each from 21 November 2025 through 30 November 2026 UTC. The separate extension covers 1–19 December 2026 UTC. The earlier and later inputs, security features, fitted releases and unverified serialized models are excluded. Check data-provider terms, geographic access and redistribution rights first. Exact archived snapshots require permission from the project team and provider. Provider revisions can change results.
+The original study checked 182 monthly Binance Spot archives against their checksums, covering 14 pairs and 9,000 aligned closed hourly bars each from 21 November 2025 through 30 November 2026 UTC. The separate extension covers 1–19 December 2026 UTC. The earlier and later inputs, security features, unreleased fits and unverified serialized models are excluded. Check data-provider terms, geographic access and redistribution rights first. Exact archived snapshots require permission from the project team and provider. Provider revisions can change results.
 
 [fetch-history.py](../tools/fetch-history.py) is an optional REST reconstruction using two public Binance hosts. It records source hashes, compares responses and rejects missing, open, duplicated or invalid bars. It does not import data, use an exchange account or resume partial downloads. It stops on network errors including rate limits. Respect access limits. If unavailable, obtain authorized equivalent inputs using the same ordered pair list, timestamps, OHLCV and millisecond fields. Acquisition requires separate network access. The clean-install test covers synthetic normalization and rejection paths only.
 
@@ -66,11 +110,26 @@ python -B train_horizons.py "$OUT" models/weights.json "$OUT/later.json" "$OUT/f
 
 The trainer uses indices 480 through 5572−h (exclusive), validation 5572 through 7286−h, previously inspected test 7286 through 9000−h and extension 9000 through 9456−h. Each forecast origin sees only the prefix through that close. The first Ridge fit reconstructs the earlier comparison using its preselected penalty. Each graph and plain horizon fit selects its own penalty using validation. Inspect evaluation.json, all-weights.json and release.json before any use. Release eligibility is a numerical screen, not proof of trading value. Unavailable inputs must remain missing. Never backfill with synthetic returns.
 
+## Verify the bundled weights
+
+From the repository root on macOS, the two commands below should show the same SHA-256 digest. The file contains symbol names, release metadata and numeric coefficients. It contains no candles or executable model objects.
+
+```sh
+(
+  cd backend/server/ml_service/models &&
+  digest="$(cat forecast-active)" &&
+  printf '%s\n' "$digest" &&
+  shasum -a 256 "forecast-$digest.json"
+)
+```
+
+The expected digest for this release is `3e627e16ccb9c478cc2d540792fcbfc84e14c3b8603765e762358a2eb2cff711`. A malformed pointer or digest mismatch causes the registry to reject the request. With no pointer, the legacy model offers only the 24-hour horizon.
+
 ## Inspect a separate fit
 
 The [registry](../backend/server/ml_service/forecast_registry.py) reads `models/forecast-active` containing the lowercase SHA-256 hex digest of the exact JSON file `models/forecast-<digest>.json`. Only in a separate research copy after review, compute `shasum -a 256 "$OUT/fit/release.json"`, verify the release provenance, copy that JSON to its digest filename and atomically rename a temporary pointer file into place. Preserve the previous pointer and weights.json. Restart FastAPI and check the available horizons through ML Insights. Restore the earlier pointer or move the new pointer out of models to return to the original 24-hour fallback. Never replace the reference file or load an unknown binary model.
 
-For interactive charts, the research file is independent of MongoDB. Full mode bootstraps enabled market symbols and applies retention. It cannot reproduce the long panel. For approved replay on **new isolated stores only**, keep workers off, verify the unique candle index, then map input.json items to the [candle schema](../backend/server/Server_3/models/candle.js) with timestamp = openTime in milliseconds, interval = 1h and numeric OHLCV. Match each [symbol](../backend/server/Server_3/models/marketSymbol.js) to its base and USDT quote. Reject conflicting natural keys and use insert-only writes. Count 9,000 distinct timestamps per pair and check the final closed hour. Never change the system clock or disable freshness checks. Set the historical reference in Insights. A clean install has no seeded prices.
+Use the [isolated preview](#replay-in-ml-insights) for the interactive chart. The long research panel stays outside MongoDB. Full mode applies retention and cannot reproduce the long panel.
 
 For optional anomaly research, use only consented synthetic activity in disposable databases. From backend/server run `node scripts/exportSecurityFeatures.js --out "$OUT/events.jsonl"` and inspect sample sufficiency privately. Then use `ml_service/.venv/bin/python ml_service/train_security_anomaly.py --in "$OUT/events.jsonl" --out "$OUT/security.joblib"` offline. Synthetic anomaly checks cannot establish real detection performance. Keep generated artifacts private and disabled.
 

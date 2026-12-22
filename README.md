@@ -10,11 +10,24 @@ What happens when two withdrawals of 80 USDT arrive at the same time and the wal
 
 | Simulated portfolio | Graph-based forecast |
 | --- | --- |
-| ![Portfolio holdings in the synthetic demo](docs/screenshots/portfolio.png) | ![Forecast points from five private research models](docs/screenshots/forecast.png) |
+| ![Portfolio holdings in the synthetic demo](docs/screenshots/portfolio.png) | ![Forecast points from five bundled research models](docs/screenshots/forecast.png) |
 
-University research project with fictional balances and identities. The screenshots use a populated demo. A fresh installation starts empty with the 24-hour reference model. Use only synthetic data. See [release scope and security limitations](docs/RELEASE.md) before running the project.
+University research project with fictional balances and identities. The screenshots use a populated demo. The five forecast models are included. A fresh database starts empty. Use fictional accounts and identity documents only. See [release scope and security limitations](docs/RELEASE.md) before running the project.
 
 **Built by Muhammad Ali, Pranav Varaganti and Zaid Muhammad.** [My role and team credits](#original-student-team) · [Application walkthrough](docs/WALKTHROUGH.md)
+
+## Try five forecasts without a database
+
+From the repository root with Python 3.11, run the following commands. The example uses the same Ridge coefficients as ML Insights. It generates **fictional prices** locally and needs no credentials, exchange connection or running services after installation.
+
+```sh
+python3.11 -m venv backend/server/ml_service/.venv
+source backend/server/ml_service/.venv/bin/activate
+python -m pip install -r backend/server/ml_service/requirements.txt
+python -B tools/forecast_demo.py --symbol BTCUSDT
+```
+
+Compare the estimated returns with and without graph propagation at **1, 6, 12, 24 and 48 hours**. Each row also shows a target time and the graph model’s price estimate. To try market observations or view the interactive chart, follow the [historical replay guide](docs/RESEARCH.md#try-the-five-forecasts).
 
 ## First run after cloning
 
@@ -117,7 +130,7 @@ The private study used 126,000 closed hourly candles across 14 USDT pairs. Split
 
 Direction compares positive against nonpositive, so zero always predicts the nonpositive class. Overlapping targets and correlated assets reduce the effective sample size. Original training overlap is uncertain. **No incremental predictive benefit from the graph has been established.** None of the five demo horizons beat zero on later-period MAE. The 72- and 168-hour candidates missed validation criteria. Daily history was too short for the 480-bar input.
 
-The private demo has 1, 6, 12, 24 and 48-hour research fits. The clean source includes the original JSON coefficients and defaults to 24 hourly steps. It deliberately ships without historical candles, private fitted releases, trained security objects, user records or credentials. A fresh database has empty charts until data is supplied separately. The [walkthrough](docs/WALKTHROUGH.md) explains how to inspect the prepared local replay.
+The [forecast registry](backend/server/ml_service/forecast_registry.py) loads five pairs of graph and plain coefficients from a verified JSON file. The original 24-hour model remains available for legacy requests. The 72-hour and 168-hour candidates missed the validation criteria. The checkout excludes raw market history, trained security objects, user records and credentials. See the [walkthrough](docs/WALKTHROUGH.md) for the application views.
 
 ## Run from VS Code
 

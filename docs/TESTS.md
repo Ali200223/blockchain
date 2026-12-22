@@ -2,7 +2,11 @@
 
 [Setup](INSTALL.md) · [Architecture](ARCHITECTURE.md) · [Release decisions](RELEASE.md)
 
-## Fresh macOS copy · final packaging pass
+## Bundled forecast release
+
+Run `backend/server/ml_service/.venv/bin/python -B tools/test_forecast_demo.py` from the repository root. These offline checks cover the release digest, an invalid registry, preview acquisition with simulated provider responses, rejected inputs and database targets, and FastAPI with a simulated market service. The test compares prices, returns and timestamps for 14 assets × 5 horizons × 2 graph settings. It uses a mock candle collection. Live provider availability and the macOS database import require separate verification.
+
+## Fresh macOS copy · earlier packaging pass
 
 The clean installation used four separate lockfiles and a fresh Python virtual environment. All four `npm ls --all` checks and `pip check` passed. The application was started with a clean process environment and isolated localhost ports. The isolated profile used a generated private configuration, a first boot and a database restart. Access to the working tree, prior publication and recovery directories was denied by a macOS sandbox. Database counts were checked with the newly scoped accounts.
 
@@ -38,6 +42,7 @@ After the [local installation](INSTALL.md), run from the project root.
 ```zsh
 (cd backend/server/ml_service && .venv/bin/python -B -m unittest test_price_temporal)
 backend/server/ml_service/.venv/bin/python -B tools/test_history.py
+backend/server/ml_service/.venv/bin/python -B tools/test_forecast_demo.py
 (cd backend/server/ml_service && .venv/bin/python -m pip check)
 (cd backend/server && node --test test/serialIntervals.node.cjs)
 (cd frontend && node --test test/history.test.mjs)
@@ -49,7 +54,7 @@ do
 done
 ```
 
-With a fresh isolated profile running and BOX and PROFILE exported in the setup terminal, run `backend/server/ml_service/.venv/bin/python tools/check-local.py` from the root. This registers a new synthetic user, signs in both roles, checks both watchlists and the original model fallback, then tests session revocation. Use only a trusted isolated installation. This writes login and registration records. It expects no private forecast release and empty watchlists.
+With a fresh isolated profile running and BOX and PROFILE exported in the setup terminal, run `backend/server/ml_service/.venv/bin/python tools/check-local.py` from the root. This registers a new synthetic user, signs in both roles, checks both watchlists and the five bundled forecast horizons, then tests session revocation. Use only a trusted isolated installation. This writes login and registration records. It expects the checked-in model pointer and empty watchlists.
 
 Run `npm audit` separately in each directory to include development packages. Nonzero exit codes are expected for open findings. Builds write local generated files. Use a private test copy.
 

@@ -35,6 +35,8 @@ Make these tools visible to every terminal and VS Code task. The verification us
 
 ## 2. Install the four lockfiles and Python packages
 
+For a forecast without installing the full application, follow the [standalone Python demo](../README.md#try-five-forecasts-without-a-database). For the optional historical chart, choose `PROFILE=isolated` before generating the configuration in step 3A.
+
 ```zsh
 for d in backend backend/server backend/server/Server_3 frontend
 do
@@ -89,6 +91,8 @@ node tools/check-databases.cjs
 ```
 
 The local wrapper starts MySQL and MongoDB bound to 127.0.0.1. MySQL's bootstrap SQL only applies to the newly initialized directory. It creates a DML-only runtime login and a separate schema migration login. Provisioning verifies both listeners and their open data files, creates two scoped MongoDB logins, runs [the migration runner](../backend/server/src/db/runMigrations.js) with separate one-time inputs, then initializes core and market indexes. Expect 16 migrations under [src/db/migrations](../backend/server/src/db/migrations), 17 tables, four views and 14 plus eight collections. The synthetic reviewer login is `reviewer@example.invalid`. Retrieve the `reviewer` entry in `$BOX/private.json` privately. Register a separate fictional standard user through the UI.
+
+**Optional historical forecast chart.** After provisioning a new isolated profile and before starting application servers, follow the [preview and import steps](RESEARCH.md#optional-historical-sample). Standard profiles are excluded from this import. The models load from the checkout without retraining.
 
 **Later starts** use the saved BOX and the same binaries. Start only these stores with the following command and proceed to step 4. Never repeat init or provisioning. A failed initialization may have committed partial DDL. Keep the failed directory private, inspect the failing step and use a separate empty directory and fresh clone for a clean retry.
 
@@ -174,7 +178,7 @@ Open [the login screen](http://127.0.0.1:5173/login) or use port 15173 for the i
 
 **Controlled mode** — both Node dev scripts force scheduled jobs off. Explicit UI operations still write. The system uses simulated funds in every mode.
 
-**Full simulation** — only on an approved local instance with backups. Stop both Node dev terminals first. Run `npm run full` instead of `npm run dev` in **each** Node directory. Keep FastAPI and Vite as above. This opts into public data requests, retention deletes, pending-order execution, synchronization, reconciliation, both chain commits and scheduled training. Hourly retention is 60 days in full mode. Preserve research history elsewhere. Set ML_PYTHON_PATH to the absolute venv interpreter for the training worker. Training needs sufficient aligned data and eligible security events. It does not activate the experimental registry. Full mode is outside the installation test.
+**Full simulation** — only on an approved local instance with backups. Stop both Node dev terminals first. Run `npm run full` instead of `npm run dev` in **each** Node directory. Keep FastAPI and Vite as above. This opts into public data requests, retention deletes, pending-order execution, synchronization, reconciliation, both chain commits and scheduled training. Hourly retention is 60 days in full mode. Preserve research history elsewhere. Set ML_PYTHON_PATH to the absolute venv interpreter for the training worker. Training needs sufficient aligned data and eligible security events. The bundled forecast registry works in controlled mode independently of the training worker. Full mode is outside the installation test.
 
 ## 5. Verify, troubleshoot and stop
 

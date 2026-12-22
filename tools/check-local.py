@@ -1,4 +1,5 @@
 """Opt-in synthetic registration in the isolated profile only."""
+from pathlib import Path
 import json, os, secrets, subprocess
 from urllib.request import build_opener, ProxyHandler, Request
 from urllib.error import HTTPError
@@ -27,6 +28,7 @@ assert b"15001" in fetch(web_port, "/src/api/apiClient.js")
 assert fetch(core_port, "/health/deep") == {"ok": True, "mysql": "ok", "mongo": "ok"}
 assert fetch(ml_port, "/health")["ok"]
 assert fetch(market_port, "/health")["status"] == "ok"
+digest = Path("backend/server/ml_service/models/forecast-active").read_text().strip()
 for role in ("admin", "user"):
     if role == "admin":
         data = dict(email="reviewer@example.invalid", password=json.loads((box/"private.json").read_text())["reviewer"])
@@ -36,9 +38,9 @@ for role in ("admin", "user"):
     tokens = fetch(core_port, "/api/auth/login", data)["tokens"]
     access = tokens["access"]
     assert fetch(core_port, "/api/auth/me", token=access)["user"]["role"] == role
-    assert fetch(core_port, "/api/ml/forecast-models", token=access) == {"horizons":[24], "version":None}
+    assert fetch(core_port, "/api/ml/forecast-models", token=access) == {"horizons":[1, 6, 12, 24, 48], "version":digest}
     assert fetch(market_port, "/api/watchlist", token=access) == []
     fetch(core_port, "/api/auth/logout", {"refresh":tokens["refresh"]})
     fetch(market_port, "/api/watchlist", token=access, expected=401)
-print("Health, UI configuration, registration, both roles, model fallback, watchlists and revocation passed.")
+print("Health, UI configuration, registration, both roles, five model horizons, watchlists and revocation passed.")
 

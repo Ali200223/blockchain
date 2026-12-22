@@ -6,14 +6,14 @@ CryptoWeb is a university trading simulation for local study. Use fictional iden
 
 The project owner confirmed permission to publish the included materials on 22 December 2026. The [team credits](../README.md#original-student-team) describe each contributor’s role. No project-wide license has been selected. Check with the contributors before redistributing their work. Third-party dependencies and data sources retain their respective terms.
 
-The repository includes the integrated source, migration files, setup templates, synthetic demo screenshots and the original 24-hour JSON reference model. The [research guide](RESEARCH.md) describes the separate multi-horizon experiment. The current source tree excludes private datasets and fitted research models.
+The repository includes the integrated source, migrations, setup templates, synthetic demo screenshots, the original 24-hour reference and five reviewed hourly models in one data-only JSON file. The [research guide](RESEARCH.md) describes the release digest, evaluation and replay. Historical datasets and the unselected model candidates remain excluded.
 
 **Earlier commits.** This update preserves the original repository history. Older revisions contain development data and a serialized model that are excluded from the restored version. Use the current branch for setup. Do not load legacy model artifacts or reuse historical configuration. The packaging checks below cover the restored files only.
 
 ## Before running a fork
 
 - Follow the [installation guide](INSTALL.md) to create your own configuration. Never reuse someone else's credentials or copy an existing database into a new installation.
-- Keep filled environment files, private keys, identity documents, database exports, logs and trained artifacts out of Git. Review staged files and scan the exact revision before sharing changes.
+- Keep filled environment files, private keys, identity documents, database exports, logs and locally trained artifacts out of Git. Review staged files and scan the exact revision before sharing changes.
 - Review dependency advisories for your installation. The counts below describe a specific test run.
 
 ## Security work requiring separate review
@@ -32,6 +32,6 @@ The repository includes the integrated source, migration files, setup templates,
 
 This repository contains the three students' source and the later integrated fixes. The 16 migration files match the restored application. The runner checks [earlier filenames](../backend/server/src/db/migration-names.json) when reading migration records. The existing runner expects them in `backend/server/src/db/migrations`. Registration examples use the reserved example.com domain. Repository settings allow the four environment examples, workspace tasks and plain JSON reference coefficients. Review scans compare candidate text against local sensitive settings without emitting their values, check for credential formats and machine-specific paths, inspect staged files, compare SHA-256 hashes, test ignore rules and inspect the synthetic screenshots. Scans reduce exposure risk but cannot certify absence of secrets. No license or repository history is inferred from this package.
 
-Excluded material includes private session and upload files, market and anomaly datasets, private test harnesses, research releases, serialized anomaly detectors, maintenance scripts that change signals, superseded SQL setup, one-off PowerShell demos and live database connection tests. The [installation tools](INSTALL.md) and [safe checks](TESTS.md) replace their onboarding role.
+Excluded material includes private session and upload files, market and anomaly datasets, private test harnesses, unselected model candidates, serialized anomaly detectors, maintenance scripts that change signals, superseded SQL setup, one-off PowerShell demos and live database connection tests. The [installation tools](INSTALL.md) and [safe checks](TESTS.md) replace their onboarding role.
 
 **Full-mode recovery needs review.** An observed sleep/wake interruption coincided with an unconfirmed ledger administration insert. Later ticks recovered, but an incomplete administration record remained. Verify evidence before any repair. Do not retry a financial action, edit a block or infer completion from a later successful check. This issue is outside controlled startup.
