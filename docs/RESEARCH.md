@@ -2,7 +2,9 @@
 
 [Model explanation](../README.md) · [Architecture](ARCHITECTURE.md)
 
-The original 24-step JSON reference ships for private review. The later private release included 1, 6, 12, 24 and 48 hours. The 72 and 168 hour candidates failed the study criteria. The model learns close(t+h)/close(t) − 1 separately at each horizon. A rolling graph at each historical cutoff replaced reuse of a recent graph. Training and validation labels end before the next partition begins. Daily data and a serialized anomaly model are unnecessary for a clean start.
+The public repository includes the original 24-hour JSON reference model and the training code. The private demo used separate models for 1, 6, 12, 24 and 48 hours. The 72-hour and 168-hour candidates missed the validation criteria. The fitted research models and historical data are excluded from the current source tree.
+
+The model learns close(t+h)/close(t) − 1 separately at each horizon. A rolling graph at each historical cutoff replaced reuse of a recent graph. Training and validation labels end before the next partition begins. Daily data and a serialized anomaly model are unnecessary for a clean start.
 
 The comparison below uses the later 456 hours per asset. The initial test and this extension have both been inspected. Neither remains an untouched holdout. Graph and plain denote Ridge with and without propagation. Mean uses the training return average. Zero predicts the nonpositive direction every time. Scores are percentage points of return error and percent correct. The brackets describe uncertainty in evaluation statistics, never a price band. Overlapping outcomes and common price shocks limit inference. The graph did not demonstrate a reliable predictive advantage.
 
